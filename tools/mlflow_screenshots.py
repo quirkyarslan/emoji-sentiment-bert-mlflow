@@ -1,6 +1,6 @@
 """Screenshots of the local MLflow UI (mlflow ui --port 5055) for the report, using Playwright + installed Chrome.
-Usage: .venv/bin/python tools/mlflow_screenshots.py [ml|bert|registry|all]"""
-import re, sys, time, urllib.parse
+Usage: .venv/bin/python tools/mlflow_screenshots.py [ml|bert|registry|parallel|all]"""
+import json, re, sys, time, urllib.parse
 import mlflow
 from playwright.sync_api import sync_playwright
 
@@ -92,4 +92,21 @@ with sync_playwright() as p:
         pg.goto(f"{BASE}/#/models/airline-sentiment-classifier", wait_until="load"); time.sleep(6)
         close_assistant(pg)
         close_assistant(pg); time.sleep(1); pg.screenshot(path=f"{OUT}/mlflow_registry.png"); print("saved mlflow_registry.png")
+    if what in ("parallel", "all") and exp_id("A2-emoji-sentiment-BERT"):
+        # Compare-runs page of the six BERT runs: parallel coordinates plot
+        eid = exp_id("A2-emoji-sentiment-BERT")
+        ids = [r.info.run_id for r in C.search_runs([eid], order_by=["attributes.run_name ASC"])]
+        pg.goto(f"{BASE}/#/compare-runs?runs={urllib.parse.quote(json.dumps(ids))}"
+                f"&experiments={urllib.parse.quote(json.dumps([eid]))}", wait_until="load"); time.sleep(8)
+        close_assistant(pg)
+        pg.get_by_role("button", name="Clear All").click(); time.sleep(1)
+        for idx, names in [(0, ["variant", "augmentation"]),
+                           (1, ["test_rows_seen_in_train", "macro_f1", "f1_neutral", "accuracy"])]:
+            inp = pg.locator("input.du-bois-light-select-selection-search-input").nth(idx)
+            for n in names:
+                inp.click(force=True); time.sleep(0.5); inp.fill(n); time.sleep(1); pg.keyboard.press("Enter"); time.sleep(0.8)
+            inp.press("Escape"); time.sleep(0.5)
+        pg.locator("text=Comparing").first.click(); time.sleep(3)
+        pg.screenshot(path=f"{OUT}/mlflow_parallel_coords.png", clip={"x": 205, "y": 20, "width": 1490, "height": 570})
+        print("saved mlflow_parallel_coords.png")
     br.close()

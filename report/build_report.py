@@ -217,6 +217,11 @@ for fn, cap in [("mlflow_runs.png", "MLflow UI: the ML experiment with parent ru
                  "is linked to the registered model."),
                 ("mlflow_bert_charts.png", "MLflow UI, chart view: test metrics of the six BERT runs side by side "
                  "(the per-epoch curves are stored as metric histories with step = epoch)."),
+                ("mlflow_parallel_coords.png", "MLflow UI, Compare Runs – Parallel Coordinates Plot of the six BERT "
+                 "runs (variant, augmentation → test tweets also seen in training, macro-F1, neutral F1, accuracy; "
+                 "colour = accuracy). The two red lines are the runs that oversampled before the split: 1,750 test "
+                 "tweets seen in training and about 95 % accuracy. The blue lines are the honest runs: 58–62 such "
+                 "tweets (real duplicates in the dataset) and 83–84 % accuracy."),
                 ("mlflow_registry.png", "MLflow Model Registry: versions of airline-sentiment-classifier with the "
                  "aliases champion, best-bert and best-ml.")]:
     if os.path.exists(os.path.join(FIG, fn)):
@@ -261,7 +266,7 @@ add(TABLE(["Configuration", "SVM", "LR", "RF", "MNB"], rows, [2826, 1550, 1550, 
           "Test accuracy of the TF-IDF classifiers in all nine configurations.", center_cols=(1, 2, 3, 4)))
 add(FIGURE("fig_ml_ablation.png", "Accuracy of all 72 ML runs. Left of the dashed line: honest protocols; right: "
            "SMOTE applied before the train/test split.", 6.4))
-add(P(f"Table 9 and Figure 7 separate the two factors. **Emojis alone** (V2 · none, V3 · none against V1 · none) "
+add(P(f"Table 9 and Figure 8 separate the two factors. **Emojis alone** (V2 · none, V3 · none against V1 · none) "
       f"change accuracy by at most ±0.8 points. **Honest SMOTE** lowers accuracy by 1–2 points (for example LR "
       f"{abl('LR', 'I', 'none')} → {abl('LR', 'I', 'smote_train')}) because the test set keeps the real 63/21/16 % "
       f"class mix, while it raises the recall of the minority classes. Only when **SMOTE is applied before the "
