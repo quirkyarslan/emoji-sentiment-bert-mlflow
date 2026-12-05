@@ -1,0 +1,17 @@
+emoji==2.16.0
+gensim==4.4.0
+imbalanced-learn==0.14.2
+ipykernel==7.4.0
+jupyter==1.1.1
+kaggle==2.2.5
+matplotlib==3.11.2
+mlflow==3.18.0
+nbconvert==7.17.2
+nltk==3.10.4
+numpy==2.4.6
+pandas==3.1.2
+scikit-learn==1.9.1
+seaborn==0.13.2
+torch==2.15.0
+transformers==5.26.0
+playwright==1.65.3

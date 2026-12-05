@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# data is downloaded from Kaggle (see README)
+data/
+# local MLflow store (screenshot is in report/figures)
+mlflow.db
+mlartifacts/
+mlruns/
+results/tmp/
+results/bert/best_model/
+kaggle/dataset/*.csv

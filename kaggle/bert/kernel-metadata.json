@@ -1,0 +1,15 @@
+{
+  "id": "quirkyarslan/a2-emoji-bert-finetune",
+  "title": "a2-emoji-bert-finetune",
+  "code_file": "02_bert_finetune_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": ["quirkyarslan/a2-airline-emoji-variants"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
