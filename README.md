@@ -42,7 +42,7 @@ kaggle kernels output quirkyarslan/a2-emoji-bert-finetune -p results/bert
 # 3) BERT -> MLflow, registry, comparison
 ../.venv/bin/jupyter nbconvert --execute --to notebook --inplace 03_bert_mlflow_comparison.ipynb
 # MLflow UI (local)
-cd .. && .venv/bin/mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
+cd .. && .venv/bin/mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001
 ```
 
 ## Notes on the implementation

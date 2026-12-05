@@ -63,7 +63,7 @@ print("project root:", ROOT)
 # A SQLite backend is used because the **Model Registry** needs a database backend. Start the UI from the
 # repository root with:
 # ```
-# mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
+# mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001
 # ```
 
 # %%

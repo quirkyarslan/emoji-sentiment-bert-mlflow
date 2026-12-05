@@ -184,7 +184,7 @@ add(H2("4.1 Set-up"))
 add(P("MLflow 3.18 runs **locally**. A SQLite database (mlflow.db) is used as the backend store because the Model "
       "Registry needs a database, and artifacts are stored in mlartifacts/. The notebooks call "
       "mlflow.set_tracking_uri(\"sqlite:///mlflow.db\"); the web UI is started with "
-      "mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000. Two experiments are used: "
+      "mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001. Two experiments are used: "
       "A2-emoji-sentiment-ML and A2-emoji-sentiment-BERT. BERT was trained on Kaggle; Notebook 03 reads the JSON "
       "results and the saved model downloaded from Kaggle and logs them into the same local MLflow server."))
 add(H2("4.2 What is logged"))
@@ -333,7 +333,7 @@ for c in ["python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
           "kaggle kernels push -p kaggle/bert --accelerator NvidiaTeslaT4",
           "kaggle kernels output quirkyarslan/a2-emoji-bert-finetune -p results/bert",
           "jupyter nbconvert --execute --to notebook --inplace notebooks/03_bert_mlflow_comparison.ipynb",
-          "mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000"]:
+          "mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001"]:
     add('<w:p><w:pPr><w:spacing w:after="40"/><w:ind w:left="284"/></w:pPr>'
         + runs(c, sz=19, font="Consolas") + "</w:p>")
 
