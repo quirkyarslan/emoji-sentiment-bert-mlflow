@@ -23,7 +23,7 @@ from docx_helpers import (P, H1, H2, H3, BUL, EQ, FIGURE, TABLE, RULE, PAGEBREAK
 TEMPLATE = os.path.join(ROOT, "FA26_RAI_009_Assignment1.docx")
 OUT = os.path.join(HERE, "Assignment2_Emoji_Sentiment_FA26_RAI_009.docx")
 TITLE = "Sentiment Analysis of Emoji-Fused Airline Reviews: Paper Implementation with MLflow"
-REPO = os.environ.get("A2_REPO", "https://github.com/<username>/emoji-sentiment-mlflow")
+REPO = os.environ.get("A2_REPO", "https://github.com/quirkyarslan/emoji-sentiment-bert-mlflow")
 
 ml = pd.read_csv(os.path.join(ROOT, "results", "ml_results.csv"))
 bert = pd.read_csv(os.path.join(ROOT, "results", "bert_results.csv"))
