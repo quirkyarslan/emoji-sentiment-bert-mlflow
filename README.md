@@ -53,4 +53,52 @@ cd .. && .venv/bin/mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5001
   before splitting to test whether that (data leakage) explains the paper's large gains.
 * BERT cannot use SMOTE on raw text; minority classes are randomly oversampled instead.
 
-Results and the discussion of differences from the paper are in notebook 03 and in `report/`.
+## Results compared with the paper
+
+Test accuracy. **Ours (correct)** applies SMOTE / oversampling to the training split only. **Ours (leaky)**
+applies it to the whole dataset before splitting, which puts copies of training tweets into the test set. ML results
+use TF-IDF, which beat Word2Vec in every case.
+
+| Model | Variant | Paper | Ours (correct) | Difference (pp) | Ours (leaky) |
+|---|---|---|---|---|---|
+| SVM | I | 72 % | **79.2 %** | +7.2 | 89.0 % |
+| SVM | II | 74 % | **78.0 %** | +4.0 | 88.3 % |
+| SVM | III | 74 % | **77.9 %** | +3.9 | 88.2 % |
+| LR | I | 73 % | **79.9 %** | +6.9 | 89.7 % |
+| LR | II | 75 % | **78.2 %** | +3.2 | 89.2 % |
+| LR | III | 75 % | **78.1 %** | +3.1 | 89.3 % |
+| RF | I | 73 % | **78.8 %** | +5.8 | 89.7 % |
+| RF | II | 85 % | 78.7 % | −6.3 | 89.7 % |
+| RF | III | 85 % | 77.9 % | −7.1 | 89.9 % |
+| MNB | I | 67 % | **77.3 %** | +10.3 | 85.6 % |
+| MNB | II | 81 % | 76.6 % | −4.4 | 85.9 % |
+| MNB | III | 80 % | 76.2 % | −3.8 | 86.1 % |
+| BERT | I | 85 % | 83.0 % | −2.0 | – |
+| BERT | II | 91 % | 83.2 % | −7.8 | 95.1 % |
+| BERT | III | 92 % | 82.9 % | −9.1 | 95.5 % |
+
+Our best correctly evaluated model is BERT on Variant I with oversampling of the training split (BERT_V1_aug):
+**84.2 %, macro-F1 0.791**.
+
+Macro-F1, paper / ours (correct):
+
+| Model | Variant I | Variant II | Variant III |
+|---|---|---|---|
+| SVM | 0.65 / **0.72** | 0.74 / 0.71 | 0.74 / 0.71 |
+| LR | 0.63 / **0.73** | 0.73 / 0.71 | 0.73 / 0.71 |
+| RF | 0.63 / **0.71** | 0.85 / 0.72 | 0.85 / 0.71 |
+| MNB | 0.44 / **0.67** | 0.81 / 0.70 | 0.83 / 0.69 |
+| BERT | 0.79 / 0.78 | 0.91 / 0.77 | 0.92 / 0.77 |
+
+**Summary**
+
+* On Variant I, the only setting tested the same way in the paper and here, we match BERT (83.0 % vs 85 %) and
+  beat every ML model by 4–10 points.
+* With a correct protocol, emoji handling changes accuracy by less than one point; only about 6 % of the tweets
+  contain an emoji or emoticon.
+* The paper's large Variant II/III gains are reproduced, and exceeded, only when balancing is done before the split.
+  In the leaky BERT runs 1,750 of the 2,754 test tweets (64 %) also appear in the training data.
+* Six of the 45 F1 values in the paper's Table 2 do not follow from its own precision and recall
+  (`results/paper_table2_f1_check.csv`).
+
+The full discussion is in notebook 03 and in `report/`.
