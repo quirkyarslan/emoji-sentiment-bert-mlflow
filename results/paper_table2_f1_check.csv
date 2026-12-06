@@ -1,0 +1,7 @@
+model,variant,cls,precision,recall,F1_reported,F1_from_P_R,difference
+RF,I,positive,0.69,0.76,0.6,0.723,-0.123
+RF,I,negative,0.61,0.91,0.83,0.73,0.1
+RF,I,neutral,0.53,0.39,0.47,0.449,0.021
+MNB,III,negative,0.72,0.85,0.85,0.78,0.07
+MNB,III,neutral,0.83,0.68,0.78,0.748,0.032
+BERT,III,neutral,0.94,0.88,0.89,0.909,-0.019

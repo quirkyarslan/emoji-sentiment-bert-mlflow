@@ -51,6 +51,13 @@ TEXTS = {
         "hyper-parameters, TF-IDF / Word2Vec settings or model-selection rule; for BERT we balanced by random "
         "oversampling instead of SMOTE; and every configuration was run with one seed, so differences below about "
         "one point are within noise. None of these can explain a gap of 8–9 points for BERT.",
+    "DISC_7":
+        "**The paper's Table 2 is not internally consistent.** The paper defines F1 = 2PR/(P+R), yet 6 of the 45 "
+        "F1 values in Table 2 do not follow from the precision and recall in the same row (Table 11). For example, "
+        "RF Variant I, negative class, has P = 0.61 and R = 0.91, which gives F1 = 0.73, not the reported 0.83. The "
+        "text also contradicts the table: it gives MNB \u201c80% and 81% \u2026 in Variant II and Variant III "
+        "respectively\u201d, while Table 2 lists 81 % and 80 %. These are probably typing errors, but they mean the "
+        "reported results cannot be fully checked.",
     "CONCLUSION_1":
         "We implemented the complete pipeline of Khan et al. – three emoji-handling variants (removal, in-built "
         "dictionary, sentiment dictionary), the paper’s text processing, TF-IDF and Word2Vec features with SVM, LR, "

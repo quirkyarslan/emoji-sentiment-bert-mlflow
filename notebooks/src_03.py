@@ -206,6 +206,26 @@ ax.set_ylabel("test accuracy (%)"); ax.legend(loc="upper left"); ax.grid(axis="y
 plt.tight_layout(); plt.savefig(FIG / "fig_comparison.png", dpi=150); plt.show()
 
 # %% [markdown]
+# ### 5.1 Internal consistency of the paper's Table 2
+# The paper defines F1 = 2·P·R / (P + R) (its Eq. on p. 10), so every F1 in Table 2 should follow from the precision and
+# recall next to it. We recompute it and list the cells that differ by more than 0.015, more than two-decimal
+# rounding can explain.
+
+# %%
+chk = []
+for _, r in paper.iterrows():
+    for c, cname in [("pos", "positive"), ("neg", "negative"), ("neu", "neutral")]:
+        P, R, F = r[f"P_{c}"], r[f"R_{c}"], r[f"F1_{c}"]
+        f = 2 * P * R / (P + R)
+        if abs(f - F) > 0.015:
+            chk.append(dict(model=r.model, variant=r.variant, cls=cname, precision=P, recall=R,
+                            F1_reported=F, F1_from_P_R=round(f, 3), difference=round(F - f, 3)))
+chk = pd.DataFrame(chk)
+chk.to_csv(ROOT / "results" / "paper_table2_f1_check.csv", index=False)
+print(f"{len(chk)} of {len(paper) * 3} F1 values in Table 2 do not match their own precision and recall")
+chk
+
+# %% [markdown]
 # ## 6. Discussion of differences
 #
 # **Summary.** Our honest implementation does **not** reproduce the paper's main claim. With a correct
@@ -257,6 +277,12 @@ plt.tight_layout(); plt.savefig(FIG / "fig_comparison.png", dpi=150); plt.show()
 # 7. **BERT overfits after 1–3 epochs.** Training accuracy reaches 99 % while validation loss rises from the first
 #    epoch. We therefore kept the epoch with the best validation accuracy (epoch 3–5 for most runs), not
 #    the 10th; the paper does not say which epoch it reports.
+# 8. **Table 2 is not internally consistent (Section 5.1).** Six of its 45 F1 values do not follow from the
+#    precision and recall in the same row. Examples: RF Variant I, negative, has P = 0.61 and R = 0.91, which gives
+#    F1 = 0.73, but the paper reports 0.83; MNB Variant III, negative, gives 0.78, reported 0.85. The text also
+#    contradicts the table: it says MNB obtained "80% and 81% … in Variant II and Variant III respectively", while
+#    Table 2 lists 81 % for Variant II and 80 % for Variant III. These are probably typing errors, but they mean the
+#    reported numbers cannot be fully checked.
 #
 # **Conclusion of the comparison.** The emoji-handling idea is reasonable, and on emoji tweets the dictionaries
 # give the model readable words. But on this dataset its effect is too small to measure. The paper's reported

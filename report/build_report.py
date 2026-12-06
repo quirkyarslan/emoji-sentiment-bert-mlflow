@@ -291,8 +291,16 @@ add(TABLE(["Model / variant", "Paper (Table 2)", "Ours (honest)", "Difference (p
 add(FIGURE("fig_comparison.png", "Paper accuracy (grey), our honest implementation (blue) and our implementation "
            "with augmentation before the split (orange).", 6.4))
 add(H2("6.2 Discussion of the differences"))
-for t in ["DISC_1", "DISC_2", "DISC_3", "DISC_4", "DISC_5", "DISC_6"]:
+for t in ["DISC_1", "DISC_2", "DISC_3", "DISC_4", "DISC_5", "DISC_6", "DISC_7"]:
     add(BUL(t))
+chk = pd.read_csv(os.path.join(ROOT, "results", "paper_table2_f1_check.csv"))
+add(TABLE(["Model / variant", "Class", "Precision", "Recall", "F1 reported", "F1 = 2PR/(P+R)", "Difference"],
+          [[f"{r.model} V-{r.variant}", r.cls, f"{r.precision:.2f}", f"{r.recall:.2f}", f"{r.F1_reported:.2f}",
+            f"{r.F1_from_P_R:.3f}", f"{r.difference:+.3f}"] for _, r in chk.iterrows()],
+          [1800, 1100, 1150, 1000, 1250, 1426, 1300],
+          "Cells of the paper's Table 2 whose F1 does not follow from the precision and recall in the same row "
+          "(difference larger than 0.015, more than rounding to two decimals can explain).",
+          center_cols=(1, 2, 3, 4, 5, 6)))
 
 # ----------------------------------------------------------------------------------------------- 7 conclusion
 add(H1("7. Conclusion"))
